@@ -106,14 +106,16 @@ export default {
   border-bottom: 1px solid #e2e8f0;
   padding: 0.75rem 0;
   position: sticky;
-  top: 70px;
+  /* Sticks to the top of the content column (the sidebar replaced the 70px top nav) */
+  top: 0;
   z-index: 90;
 }
 
 .filters-container {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 0 2rem;
+  /* Same max-width and horizontal padding as .main-content so edges align */
+  max-width: var(--content-max-width, 1440px);
+  margin: 0;
+  padding: 0 var(--space-8, 32px);
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -121,9 +123,21 @@ export default {
 
 .filters-grid {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
   flex: 1;
+}
+
+@media (max-width: 899px) {
+  .filters-bar {
+    /* Sit below the slim mobile top bar, which is sticky at top: 0 */
+    top: var(--mobile-bar-height, 56px);
+  }
+
+  .filters-container {
+    padding: 0 var(--space-4, 16px);
+  }
 }
 
 .filter-group {
