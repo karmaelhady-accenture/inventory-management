@@ -94,6 +94,7 @@ const selectLanguage = (locale) => {
 }
 
 .language-button {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -123,6 +124,7 @@ const selectLanguage = (locale) => {
 }
 
 .chevron {
+  margin-left: auto;
   color: #64748b;
   transition: transform 0.2s ease;
   flex-shrink: 0;
@@ -134,8 +136,9 @@ const selectLanguage = (locale) => {
 
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
+  /* Opens upward from the sidebar footer, left-anchored so it stays on screen */
+  bottom: calc(100% + 0.5rem);
+  left: 0;
   min-width: 160px;
   background: white;
   border: 1px solid #e2e8f0;

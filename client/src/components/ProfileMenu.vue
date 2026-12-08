@@ -121,6 +121,7 @@ const handleLogout = () => {
 }
 
 .profile-button {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -159,6 +160,7 @@ const handleLogout = () => {
 }
 
 .chevron {
+  margin-left: auto;
   color: #64748b;
   transition: transform 0.2s ease;
 }
@@ -169,9 +171,13 @@ const handleLogout = () => {
 
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
-  min-width: 280px;
+  /* Opens upward from the sidebar footer, left-anchored so it stays on screen */
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  /* 216px = 240px sidebar - 2 x 12px footer padding, so it never spills past the
+     expanded sidebar. In the 72px rail it intentionally extends to the right. */
+  min-width: 216px;
+  max-width: 216px;
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
